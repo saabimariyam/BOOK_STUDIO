@@ -3,6 +3,9 @@ include("../connect.php");
 
 // total books
 $books = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM books"));
+
+
+$users = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM users"));
 ?>
 
 <!DOCTYPE html>
@@ -46,7 +49,7 @@ $books = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM books"));
 
             <div class="card">
                 <h3>Users</h3>
-                <p></p>
+                <p><?php echo $users ?></p>
             </div>
         </section>
 

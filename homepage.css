@@ -11,11 +11,19 @@ body {
     background: #fff;
     color: #333;
     text-align: center;
+    padding-top: 75px;
 }
 
 .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
     border-bottom: 1px solid #eee;
+    z-index: 1000;
 }
+
 
 .nav-container {
     max-width: 1200px;
@@ -24,6 +32,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    
 }
 
 .brand {
@@ -143,7 +152,6 @@ hr {
 }
 
 .title {
-    margin-top: 16px;
     font-size: 14px;
 }
 

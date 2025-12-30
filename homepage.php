@@ -15,7 +15,7 @@ if (!isset($_SESSION['user_id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Studio</title>
 
-    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="homePage.css">
 </head>
 
 <body>
@@ -64,23 +64,20 @@ if (!isset($_SESSION['user_id'])) {
         <h2>Featured Books</h2>
 
         <div class="book-grid">
-            <div class="book">
-                <img src="" alt="Book">
-                <p class="title">The Silent Reader</p>
-                <span class="author">by John Smith</span>
-            </div>
 
-            <div class="book">
-                <img src="" alt="Book">
-                <p class="title">Moments & Memories</p>
-                <span class="author">by Anna Lee</span>
-            </div>
+            <?php
+            $q = mysqli_query($conn, "SELECT * FROM books ORDER BY created_at DESC");
 
-            <div class="book">
-                <img src="" alt="Book">
-                <p class="title">Stillness</p>
-                <span class="author">by David Brown</span>
-            </div>
+            while ($row = mysqli_fetch_assoc($q)) {
+            ?>
+                <div class="book">
+                    <img src="admin_area/uploads/<?php echo $row['image']; ?>" alt="<?php echo $row['title']; ?>">
+
+                    <p class="title"><?php echo $row['title']; ?></p>
+                    <span class="author">by <?php echo $row['author']; ?></span>
+                </div>
+            <?php } ?>
+
         </div>
 
         <a href="#" class="btn">View All Books</a>
