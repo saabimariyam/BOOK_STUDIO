@@ -55,6 +55,7 @@ $data = mysqli_fetch_assoc($res);
                 $author = $_POST['author'];
 
                 if ($_FILES['image']['name'] != "") {
+
                     $img = $_FILES['image']['name'];
                     $tmp = $_FILES['image']['tmp_name'];
                     move_uploaded_file($tmp, "../admin_area/uploads/" . $img);
@@ -67,16 +68,19 @@ $data = mysqli_fetch_assoc($res);
             WHERE id=$id
         ");
                 } else {
+
                     mysqli_query($conn, "
             UPDATE books SET
             title='$title',
-            author='$author',
+            author='$author'
             WHERE id=$id
         ");
                 }
+
                 echo "<script>window.location='show_book.php'</script>";
             }
             ?>
+
 
         </main>
 

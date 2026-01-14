@@ -89,6 +89,7 @@ if (!isset($_SESSION['user_id'])) {
     <footer class="footer">
         <p style="margin-bottom: 10px;">Thankyouuh <?php echo $_SESSION['username']; ?>!!</p>
         <p>© 2025 Book Studio</p>
+        <a href="admin_area/dashboard.php">>></a>
     </footer>
 
 
